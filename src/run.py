@@ -18,10 +18,12 @@ def decision_tune_leaf(X_te, y_te, X_tr, y_tr):
     #less than 300 for the leaf values
     # leaf_values = [1,5,10,20,50,100,200,400,500,1000]
     # leaf_values = [1,5,10,20,50,100,200,300]
-    #less than 50
-    # leaf_values = [5,10,15,20,25,30]
-    #around 15 to 30 looks good
-    leaf_values = list(range(15,31))
+    #more than 100 less than 250
+    # leaf_values = [130,140,150,160,170,180]
+    #around 140 to 170
+    # leaf_values = [140,145,150,155,160,165,170]
+    #this is the perfect range
+    leaf_values = list(range(145,161))
     leaf_train_accs = []
     leaf_test_accs = []     
     for i in range(len(leaf_values)):
@@ -31,6 +33,8 @@ def decision_tune_leaf(X_te, y_te, X_tr, y_tr):
         leaf_train_accs.append(accuracy_score(fix.predict(X_tr), y_tr))
         leaf_test_accs.append(accuracy_score(fix.predict(X_te), y_te))  
 
+    # print(leaf_train_accs)
+    # print(leaf_test_accs)
     fig, ax = plt.subplots()
     ax.plot(leaf_values,leaf_train_accs)
     ax.plot(leaf_values,leaf_test_accs)
@@ -45,7 +49,7 @@ def decision_tune_depth(X_te, y_te, X_tr, y_tr):
     # 10 or less
     # depth = [1,5,10,20,50]
     # about 5 leaves is good
-    depth = list(range(1,11))
+    depth = list(range(1,10))
     
     depth_train_accs = []
     depth_test_accs = [] 
@@ -59,7 +63,7 @@ def decision_tune_depth(X_te, y_te, X_tr, y_tr):
     fig, ax = plt.subplots()
     ax.plot(depth,depth_train_accs)
     ax.plot(depth,depth_test_accs)
-    ax.set_xlabel("Leafs")
+    ax.set_xlabel("Depth")
     ax.set_ylabel("Score")
     ax.set_title("Decision")
     plt.show()
@@ -87,7 +91,7 @@ def random_tune_depth(X_te, y_te, X_tr, y_tr):
     fig2, ax2 = plt.subplots()
     ax2.plot(depth,random_train_accs)
     ax2.plot(depth,random_test_accs)
-    ax2.set_xlabel("Leafs")
+    ax2.set_xlabel("Depth")
     ax2.set_ylabel("Score")
     ax2.set_title("Random")
     plt.show()
@@ -97,10 +101,11 @@ def random_tune_leaf(X_te, y_te, X_tr, y_tr):
     # leaf_values = [1,5,10,20,50,100,200,400,500,1000]
     # Narrow two, 200 is good
     # leaf_values = [20,50,100,200,300]
-    # narrow to leaf_value of 20 is good
-    # leaf_values = list(range(1,50))
-    #values around 10 to 30 looks good
-    leaf_values = list(range(10,31))
+    # narrow to leaf_value of is 100
+    # leaf_values = [10,20,30,40,50,60,70,80,90,100]
+    #values around 30-40 looks good
+    # leaf_values = list(range(25,55))
+    leaf_values = list(range(30,41))
     random_train_accs = []
     random_test_accs = []    
     for i in range(len(leaf_values)):
@@ -110,6 +115,8 @@ def random_tune_leaf(X_te, y_te, X_tr, y_tr):
         random_train_accs.append(accuracy_score(fix.predict(X_tr), y_tr))
         random_test_accs.append(accuracy_score(fix.predict(X_te), y_te))  
     fig2, ax2 = plt.subplots()
+    ax2.plot(leaf_values,random_train_accs)
+    ax2.plot(leaf_values,random_test_accs)
     ax2.set_xlabel("Leafs")
     ax2.set_ylabel("Score")
     ax2.set_title("Random")
@@ -122,9 +129,9 @@ def random_tune_leaf(X_te, y_te, X_tr, y_tr):
 
 if __name__ == "__main__":
     data = load_raw()
-    X_te, y_te = load_split(data, 'test')
+    X_te, y_te = load_split(data, 'val')
     X_tr, y_tr = load_split(data, 'train')
     # random_tune_leaf(X_te, y_te, X_tr, y_tr)
     # random_tune_depth(X_te, y_te, X_tr, y_tr)
     # decision_tune_depth(X_te, y_te, X_tr, y_tr)
-    decision_tune_leaf(X_te, y_te, X_tr, y_tr)
+    # decision_tune_leaf(X_te, y_te, X_tr, y_tr)
