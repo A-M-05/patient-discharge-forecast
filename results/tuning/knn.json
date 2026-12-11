@@ -1,0 +1,96 @@
+{
+    "model": "knn",
+    "metric": "val_macro_f1",
+    "subsample_size": 10000,
+    "seed": 178,
+    "param_grid": {
+        "n_neighbors": [
+            1,
+            5,
+            15,
+            51,
+            101
+        ],
+        "weights": [
+            "uniform",
+            "distance"
+        ]
+    },
+    "results": [
+        {
+            "params": {
+                "n_neighbors": 1,
+                "weights": "uniform"
+            },
+            "val_macro_f1": 0.3713446324084441
+        },
+        {
+            "params": {
+                "n_neighbors": 1,
+                "weights": "distance"
+            },
+            "val_macro_f1": 0.3713446324084441
+        },
+        {
+            "params": {
+                "n_neighbors": 5,
+                "weights": "uniform"
+            },
+            "val_macro_f1": 0.3872574835463365
+        },
+        {
+            "params": {
+                "n_neighbors": 5,
+                "weights": "distance"
+            },
+            "val_macro_f1": 0.38097562171405547
+        },
+        {
+            "params": {
+                "n_neighbors": 15,
+                "weights": "uniform"
+            },
+            "val_macro_f1": 0.37701930610377987
+        },
+        {
+            "params": {
+                "n_neighbors": 15,
+                "weights": "distance"
+            },
+            "val_macro_f1": 0.3699038519370768
+        },
+        {
+            "params": {
+                "n_neighbors": 51,
+                "weights": "uniform"
+            },
+            "val_macro_f1": 0.3568969227527135
+        },
+        {
+            "params": {
+                "n_neighbors": 51,
+                "weights": "distance"
+            },
+            "val_macro_f1": 0.3546719298492966
+        },
+        {
+            "params": {
+                "n_neighbors": 101,
+                "weights": "uniform"
+            },
+            "val_macro_f1": 0.3447004596486754
+        },
+        {
+            "params": {
+                "n_neighbors": 101,
+                "weights": "distance"
+            },
+            "val_macro_f1": 0.34302779964613245
+        }
+    ],
+    "best_params": {
+        "n_neighbors": 5,
+        "weights": "uniform"
+    },
+    "best_score": 0.3872574835463365
+}
